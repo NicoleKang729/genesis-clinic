@@ -39,7 +39,8 @@ img,svg{max-width:100%}
   .card-desc{flex-basis:100%;margin-top:6px}
 }
 @media (min-width:561px){ .card .meta{display:contents} }
-@media (min-width:640px){ .cards{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (min-width:640px){ .cards{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (min-width:1000px){ .cards{grid-template-columns:repeat(4,minmax(0,1fr))} }
 
 /* 儀表動畫：捲動到畫面時，色條畫出來、指針擺到定位 */
 .card svg .needle{transform-box:view-box;transform-origin:70px 74px}
@@ -49,6 +50,7 @@ img,svg{max-width:100%}
 .cards.play .needle{animation:swing 1.4s cubic-bezier(.3,1.5,.5,1) forwards}
 .cards.play .card:nth-child(2) .arc,.cards.play .card:nth-child(2) .needle{animation-delay:.18s}
 .cards.play .card:nth-child(3) .arc,.cards.play .card:nth-child(3) .needle{animation-delay:.36s}
+.cards.play .card:nth-child(4) .arc,.cards.play .card:nth-child(4) .needle{animation-delay:.54s}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes swing{from{transform:rotate(var(--from))}to{transform:rotate(0deg)}}
 .card{transition:transform .2s,box-shadow .2s}
@@ -70,17 +72,22 @@ img,svg{max-width:100%}
     <span class="q-badge">Q1</span>
     <h2 class="sec-title">BMI 多少算正常？<br>BMI ≥ 24 就該開始體位管理</h2>
   </div>
-  <p class="lead">依衛生福利部國民健康署的標準，成人 BMI 介於 18.5 到未滿 24 屬於健康體位，24 到未滿 27 為過重，27 以上即屬肥胖。亞洲人在「過重」階段就可能已經開始累積內臟脂肪，若伴隨血壓、血糖或血脂異常，建議及早尋求專業醫師協助。</p>
+  <p class="lead">依衛生福利部國民健康署的標準，成人 BMI 未滿 18.5 為體重過輕，18.5 到未滿 24 屬於健康體位，24 到未滿 27 為過重，27 以上即屬肥胖。亞洲人即使 BMI 處於正常範圍，也可能存在內臟脂肪過多及代謝異常的問題。若伴隨腰圍超標、血壓、血糖或血脂異常，建議及早尋求醫師協助，評估代謝健康風險。</p>
   <div class="cards">
   <div class="card">
+    <svg aria-hidden="true" viewBox="0 0 140 80" fill="none"><path d="M10 74a60 60 0 0 1 120 0" stroke="#E2E8F0" stroke-width="12" stroke-linecap="round"/><path class="arc" pathLength="100" d="M10 74a60 60 0 0 1 3.6 -20.5" stroke="#3E8CF0" stroke-width="12" stroke-linecap="round"/><line class="needle" style="--from:-15deg" x1="70" y1="74" x2="21.7" y2="61.1" stroke="#3F3D56" stroke-width="4" stroke-linecap="round"/><circle cx="70" cy="74" r="7" fill="#3F3D56"/></svg>
+    <div class="meta"><span class="card-name">體重過輕</span><span class="card-range num">BMI＜18.5</span></div>
+    <span class="card-desc">可能伴隨營養不足或肌肉量偏低，建議諮詢醫師或營養師。</span>
+  </div>
+  <div class="card">
     <svg aria-hidden="true" viewBox="0 0 140 80" fill="none"><path d="M10 74a60 60 0 0 1 120 0" stroke="#E2E8F0" stroke-width="12" stroke-linecap="round"/><path class="arc" pathLength="100" d="M10 74a60 60 0 0 1 30-52" stroke="#5CAD69" stroke-width="12" stroke-linecap="round"/><line class="needle" style="--from:-43deg" x1="70" y1="74" x2="34" y2="40" stroke="#3F3D56" stroke-width="4" stroke-linecap="round"/><circle cx="70" cy="74" r="7" fill="#3F3D56"/></svg>
-    <div class="meta"><span class="card-name">健康體位</span><span class="card-range num">BMI 18.5 – 23.9</span></div>
+    <div class="meta"><span class="card-name">健康體位</span><span class="card-range num">18.5 ≤ BMI＜24</span></div>
     <span class="card-desc">維持均衡飲食與規律運動，定期留意腰圍變化。</span>
   </div>
   <div class="card">
     <svg aria-hidden="true" viewBox="0 0 140 80" fill="none"><path d="M10 74a60 60 0 0 1 120 0" stroke="#E2E8F0" stroke-width="12" stroke-linecap="round"/><path class="arc" pathLength="100" d="M10 74a60 60 0 0 1 92-50" stroke="#EB901D" stroke-width="12" stroke-linecap="round"/><line class="needle" style="--from:-108deg" x1="70" y1="74" x2="86" y2="26" stroke="#3F3D56" stroke-width="4" stroke-linecap="round"/><circle cx="70" cy="74" r="7" fill="#3F3D56"/></svg>
-    <div class="meta"><span class="card-name">過重</span><span class="card-range num">BMI 24 – 26.9</span></div>
-    <span class="card-desc">身體已出現警訊，是開始調整生活型態的最佳時機。</span>
+    <div class="meta"><span class="card-name">過重</span><span class="card-range num">24 ≤ BMI＜27</span></div>
+    <span class="card-desc">身體已出現警訊，建議開始調整生活型態。</span>
   </div>
   <div class="card">
     <svg aria-hidden="true" viewBox="0 0 140 80" fill="none"><path class="arc" pathLength="100" d="M10 74a60 60 0 0 1 120 0" stroke="#E53E3E" stroke-width="12" stroke-linecap="round"/><line class="needle" style="--from:-162deg" x1="70" y1="74" x2="118" y2="58" stroke="#3F3D56" stroke-width="4" stroke-linecap="round"/><circle cx="70" cy="74" r="7" fill="#3F3D56"/></svg>

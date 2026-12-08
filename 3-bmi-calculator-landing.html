@@ -2803,7 +2803,9 @@ var qrcode = function() {
   // 帶入聊天室的文字；BotBonnie 依「檢測結果：○○」設定 AI 規則來貼標籤
   function resultMessage(r) {
     // 只傳分級，文字需與 BotBonnie AI 規則的關鍵字完全一致
-    return '我的 BMI 檢測結果：' + r.level;
+    // 傳回 LINE 的分級名稱（需與 BotBonnie AI 規則關鍵字完全一致）
+    var LINE_LABEL = { '消瘦': '過輕', '標準': '標準', '微胖': '過重', '肥胖': '肥胖' };
+    return '我的 BMI 檢測結果：' + (LINE_LABEL[r.level] || r.level);
   }
   // LINE 官方連結：開啟官方帳號聊天室並預填訊息
   function lineUrl(text) {
