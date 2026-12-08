@@ -120,6 +120,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .send-note{margin:0;text-align:center;font-size:13px;color:#6E6B7D}
 .diet{position:relative;overflow:hidden}
 .diet.locked .diet-body{filter:blur(6px);user-select:none;pointer-events:none}
+.diet.locked{min-height:300px}
 .diet-body{display:flex;flex-direction:column;gap:14px}
 .diet-lock{position:absolute;inset:52px 0 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 22px;text-align:center;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.92) 40%)}
 .diet-lock[hidden]{display:none}
@@ -287,7 +288,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
       <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#BB7217" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>只要 4 題</li>
       <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#BB7217" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4 3 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 2-7 6-10z"/></svg>附飲食建議</li>
     </ul>
-    <button type="button" class="start" id="startBtn">立即開始檢測</button>
+    <button type="button" class="start" id="startBtn">立即開始測驗</button>
     </div>
   </section>
   <div class="top" hidden>
@@ -396,6 +397,10 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
     <div class="advice">
       <p class="line range-text">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#BB7217" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        <span id="specOut"></span>
+      </p>
+      <p class="line range-text">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#BB7217" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
         <span id="rangeOut"></span>
       </p>
       <p class="line">
@@ -403,7 +408,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
         <svg id="iconWarn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E53E3E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4"/><path d="M12 17.5v.01"/></svg>
         <span id="noteOut"></span>
       </p>
-      <p class="tip">提醒：體脂率比起 BMI 更能具體衡量身體脂肪的百分比，準確反映一個人身體中的脂肪比例。</p>
+      <p class="tip">提醒：BMI 無法區分脂肪與肌肉，建議搭配體脂率及肌肉量評估，更全面了解身體組成與健康狀態。</p>
     </div>
 
     </div>
@@ -429,7 +434,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 
     <div class="send">
       <a class="line-btn line-link" href="#" target="_top" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFFFFF" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.4 5.8-3.4 7.9-5.8C21.3 14.4 22 12.8 22 11c0-4.4-4.5-8-10-8z"/></svg>把結果傳到 LINE，領取飲食建議</a>
-      <p class="send-note" id="sendNote">會開啟 初日診所 官方 LINE 並帶入你的檢測結果，按下「傳送」即可。</p>
+      <p class="send-note" id="sendNote">會開啟 初日診所 官方 LINE 並帶入你的測驗結果，按下「傳送」即可。</p>
       <p class="send-hint" id="sendHint" hidden>還沒加入好友的話，LINE 會先顯示「加入好友」畫面。加入後請回到這一頁，<b>再按一次綠色按鈕</b>，就能傳送結果。</p>
     </div>
     <button type="button" class="again" id="again">重新測驗</button>
@@ -443,10 +448,10 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
     <p class="qr-title" id="qrTitle">用手機掃描，在 LINE 領取飲食建議</p>
-    <img class="qr-img" id="qrImg" alt="傳送檢測結果到 LINE 的 QR Code">
+    <img class="qr-img" id="qrImg" alt="傳送測驗結果到 LINE 的 QR Code">
     <ol class="qr-steps">
       <li>打開手機相機或 LINE 掃描這個 QR Code</li>
-      <li>LINE 會開啟聊天室並帶入你的檢測結果</li>
+      <li>LINE 會開啟聊天室並帶入你的測驗結果</li>
       <li>按下「傳送」，馬上收到專屬建議</li>
     </ol>
     <p class="qr-note">電腦版 LINE 不支援帶入訊息，請用手機掃描。</p>
@@ -2758,54 +2763,56 @@ var qrcode = function() {
 (function () {
   // 分級門檻依國健署成人標準；文案可直接修改
   var LEVELS = [
-    { max: 18.5, label: '消瘦', color: '#3E8CF0', good: false,
-      range: '屬於「消瘦」範圍，可能伴隨疲倦、肌肉量不足或營養不良。',
-      note: '需注意免疫力下降、骨質疏鬆及內分泌失調（如女性停經）的風險，並與疲勞、感染風險增加約 20–30% 相關。',
-      diet: { title: '建議：增加熱量攝取',
-        text: '選擇原型食物為主，避免加工物的攝取。尤其是富含健康脂肪與高蛋白的食物，避免過度消耗低營養密度的食物。',
-        foods: ['魚類', '堅果', '乳製品'] } },
-    { max: 24, label: '標準', color: '#4C9A59', good: true,
+    { max: 18.5, label: '體重過輕', line: '過輕', color: '#3E8CF0', good: false,
+      spec: '您的 BMI＜18.5',
+      range: '屬於「體重過輕」範圍，可能會伴隨疲倦、肌肉量不足或營養不良。',
+      note: '若長期營養攝取不足，可能出現疲勞、免疫功能下降，並增加感染、骨質疏鬆及內分泌失調（如女性月經不規則）的風險。',
+      diet: { title: '建議：規律運動、均衡飲食',
+        text: '維持均衡飲食，攝取充足的能量與營養素，以原型食物、優質蛋白質及健康脂肪為主，搭配規律運動及適度肌力訓練，有助於維持健康體重與肌肉量。',
+        foods: ['魚類', '雞蛋', '堅果', '全穀雜糧'] } },
+    { max: 24, label: '標準', line: '標準', color: '#4C9A59', good: true,
+      spec: '您的 BMI 18.5 – 未滿 24',
       range: '屬於「標準」範圍。',
-      note: '慢性病（如糖尿病、心臟病）風險低，並支持正常代謝與運動能力。',
-      diet: { title: '控制熱量攝取建議',
+      note: '維持健康體位有助於降低慢性病風險，但仍需留意身體組成及代謝健康。',
+      diet: { title: '飲食建議',
         text: '維持目前的體重，選擇原型食物為主，避免甜食、精製碳水化合物、含糖飲料等加工物的攝取。',
         items: [
-          ['yes', '實行「水→肉→菜→飯→果」的進食順序：先喝水或湯，接著吃蛋白質和蔬菜，最後才吃澱粉與水果，有助穩定血糖、增加飽足感。'],
+          ['yes', '實行「水→肉→菜→飯→果」的進食順序：先喝水或湯，接著吃蛋白質和蔬菜，最後才吃澱粉與水果，有助於減緩餐後血糖波動、增加飽足感。'],
           ['yes', '參考「211 餐盤」：餐盤的一半放蔬菜、四分之一放蛋白質、四分之一放全穀雜糧，簡單掌握每餐份量與營養均衡。']
         ],
-        warn: '若不保持飲食規律，將逐步進入「微胖」範圍，增加健康風險。' } },
-    { max: 27, label: '微胖', color: '#D97E0F', good: false,
-      range: '落在「微胖」範圍，可能有輕微腹部脂肪堆積。',
-      note: '若脂肪集中在腹部（內臟脂肪），可能與高血壓、高血脂及胰島素阻抗風險上升約 20–40% 相關。',
+        warn: '持續維持均衡飲食、規律運動及充足睡眠，定期留意腰圍與身體組成變化。' } },
+    { max: 27, label: '過重', line: '過重', color: '#D97E0F', good: false,
+      spec: '您的 BMI 24 – 未滿 27',
+      range: '屬於「過重」範圍，建議進一步留意腰圍、體脂率及肌肉量。',
+      note: '若內臟脂肪過多，可能影響身體代謝，增加高血壓、血脂異常及胰島素阻抗的風險。',
       diet: { title: '飲食建議',
         items: [
-          ['no', '減少甜食、速食與精製碳水化合物，控制熱量攝入。'],
+          ['no', '減少甜食、速食與精製碳水化合物。'],
           ['yes', '增加蛋白質維持肌肉量（如：瘦肉、海鮮、豆製品等）。'],
-          ['yes', '多吃蔬果，促進腸道健康，增加纖維攝取與飽足感。']
+          ['yes', '多吃蔬菜，促進腸道健康，增加纖維攝取與飽足感。']
         ],
-        warn: '若不即時調整，將會面臨高血壓、血糖異常、脂肪肝等疾病風險的提升。' } },
-    { max: Infinity, label: '肥胖', color: '#D33434', good: false,
-      range: '落在「肥胖」範圍，可能伴隨代謝異常或慢性病風險。',
-      note: '肥胖是第二型糖尿病、高血壓、心臟病及某些癌症的主要危險因子。心血管疾病風險增加 50–70%，若合併代謝症候群，總健康風險可達 70–90%。',
+        warn: '建議及早調整飲食與生活型態，有助於改善代謝健康，降低高血壓、血糖異常及脂肪肝等健康風險。' } },
+    { max: Infinity, label: '肥胖', line: '肥胖', color: '#D33434', good: false,
+      spec: '您的 BMI ≥ 27',
+      range: '落在「肥胖」範圍，可能伴隨代謝異常或慢性病風險增加。',
+      note: '肥胖可能增加第 2 型糖尿病、高血壓、心血管疾病及部分癌症的風險，若合併代謝症候群，更應重視代謝健康。',
       diet: { title: '飲食建議',
         items: [
-          ['no', '減少精製碳水化合物（如麵食、甜食），幫助控制血糖與胰島素，達到減脂效果。'],
-          ['yes', '增加優質蛋白可保護肌肉，蔬菜促進腸道健康並增加飽腹感，減少熱量攝入。'],
+          ['no', '減少精製碳水化合物（如麵食、甜食），選擇優質澱粉，有助於血糖管理。'],
+          ['yes', '攝取足夠的優質蛋白質及膳食纖維，維持肌肉量、腸道健康及提升飽足感。'],
           ['yes', '減少高糖高脂的加工食品，選擇天然食材。']
         ],
-        warn: '若不即時調整，對心臟、代謝、內分泌系統都會造成極大負擔。' } }
+        warn: '建議及早尋求專業醫師協助，制定個人化健康管理計畫，降低肥胖相關疾病風險。' } }
   ];
   var G_MIN = 15, G_MAX = 35; // 儀表板 BMI 範圍
 
   // ── LINE 串接設定 ──
   var LINE_ID = '@223oxpcj'; // 換成你們官方帳號的 LINE ID（@ 開頭）
   var LOCK_DIET = true;          // true：網頁上的飲食建議先模糊，引導到 LINE 領取；false：直接顯示
-  // 帶入聊天室的文字；BotBonnie 依「檢測結果：○○」設定 AI 規則來貼標籤
+  // 帶入聊天室的文字（各分級的 line 欄位）；BotBonnie 依此設定 AI 規則來貼標籤
   function resultMessage(r) {
-    // 只傳分級，文字需與 BotBonnie AI 規則的關鍵字完全一致
-    // 傳回 LINE 的分級名稱（需與 BotBonnie AI 規則關鍵字完全一致）
-    var LINE_LABEL = { '消瘦': '過輕', '標準': '標準', '微胖': '過重', '肥胖': '肥胖' };
-    return '我的 BMI 檢測結果：' + (LINE_LABEL[r.level] || r.level);
+    // 文字需與 BotBonnie AI 規則的關鍵字完全一致
+    return '我的 BMI 測驗結果：' + r.line;
   }
   // LINE 官方連結：開啟官方帳號聊天室並預填訊息
   function lineUrl(text) {
@@ -3015,6 +3022,7 @@ var qrcode = function() {
 
     $('tag').textContent = lv.label;
     $('tag').style.background = lv.color;
+    $('specOut').textContent = lv.spec;
     $('rangeOut').textContent = lv.range;
     $('noteOut').textContent = lv.note;
     $('iconOk').style.display = lv.good ? '' : 'none';
@@ -3023,6 +3031,7 @@ var qrcode = function() {
 
     lastResult = {
       level: lv.label,
+      line: lv.line,
       bmi: (Math.round(bmi * 10) / 10).toFixed(1),
       bodyFat: (Math.round(bf * 10) / 10).toFixed(1)
     };
