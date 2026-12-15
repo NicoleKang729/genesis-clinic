@@ -262,9 +262,23 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   .tip{font-size:12.5px;line-height:1.55;padding:8px 12px}
   .fat-note{font-size:13px;line-height:1.5}
 }
+
+/* 手機版＋外層頁面有接收程式時：不在框內捲動，計算機跟著內容長高 */
+@media (max-width:899px){
+  html.auto-h,html.auto-h body{height:auto}
+  html.auto-h body{overflow:visible}
+  html.auto-h .quiz{height:auto;max-height:none;min-height:0}
+  html.auto-h .intro{flex:none}
+  html.auto-h .stage{flex:none}
+  html.auto-h .stage .step.active{flex:none}
+  html.auto-h .stage .step > :first-child{margin-top:0}
+  html.auto-h .step .next{margin-top:6px}
+  html.auto-h .result{flex:none;overflow:visible;margin:0;padding:0}
+  html.auto-h .result .send{position:static;box-shadow:none;margin-top:0;padding:0;background:transparent}
+}
 </style>
 </head>
-<body>
+<body data-module="bmi-calculator">
 <div class="quiz" id="quiz">
   <section class="intro" id="intro">
     <div class="hero-art" aria-hidden="true">
@@ -2865,6 +2879,7 @@ var qrcode = function() {
     document.querySelector('.top').hidden = false;
     if (i > visited) visited = i;
     updateRecap();
+    if (window.bmiScrollTop) window.bmiScrollTop();
   }
 
   // Q1 性別
@@ -2917,6 +2932,7 @@ var qrcode = function() {
     $('quiz').scrollTop = 0;
     $('sendHint').hidden = true;
     $('sendNote').hidden = false;
+    if (window.bmiScrollTop) window.bmiScrollTop();
   }
   $('again').addEventListener('click', goHome);
 
@@ -3008,6 +3024,7 @@ var qrcode = function() {
     $('result').classList.add('active');
     $('result').scrollTop = 0;
     $('resRight').scrollTop = 0;
+    if (window.bmiScrollTop) window.bmiScrollTop();
 
     var needle = $('needle');
     needle.style.transform = 'rotate(-90deg)';
@@ -3080,6 +3097,31 @@ var qrcode = function() {
     $('dietWarnText').textContent = d.warn || '';
   }
 
+})();
+</script>
+<script>
+/* 嵌在 iframe 時：回報高度讓外層 iframe 自動長高；切換頁面時請外層捲到計算機頂端 */
+(function(){
+  if (window.parent === window) return;
+  var id = document.body.dataset.module;
+  function h(){ return Math.ceil(document.querySelector('.quiz').getBoundingClientRect().height + 32); }
+  function send(){
+    // 只在手機寬度、且外層已回應時調整高度；電腦版沿用後台設定的固定高度
+    if (!document.documentElement.classList.contains('auto-h') || window.innerWidth > 899) return;
+    window.parent.postMessage({ type: 'bmi-module-height', id: id, height: h() }, '*');
+  }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  if (window.ResizeObserver) new ResizeObserver(send).observe(document.querySelector('.quiz'));
+  // 外層頁面回應後才啟用「自動長高」；沒回應就維持原本框內捲動，不會被切掉
+  window.addEventListener('message', function (e) {
+    if (e.source === window.parent && e.data && e.data.type === 'bmi-host-ack') {
+      document.documentElement.classList.add('auto-h'); send();
+    }
+  });
+  function hello(){ if (!document.documentElement.classList.contains('auto-h')) window.parent.postMessage({ type: 'bmi-module-hello', id: id }, '*'); }
+  hello(); window.addEventListener('load', hello); setTimeout(hello, 800); setTimeout(hello, 2500);
+  window.bmiScrollTop = function(){ send(); window.parent.postMessage({ type: 'bmi-module-scroll', id: id }, '*'); };
 })();
 </script>
 </body>
